@@ -1,0 +1,200 @@
+{
+  "contract_version": "1.0",
+  "note": "Frozen demo universe. Tickers are fixture aliases for CIKs, not a live ticker service.",
+  "companies": [
+    {
+      "cik": "0001637459",
+      "tickers": [
+        "KHC"
+      ],
+      "entity_name": "Kraft Heinz Co",
+      "display_name": "The Kraft Heinz Company",
+      "fixture": "companies/0001637459.json",
+      "blurb": "FY 2016 and FY 2017 net income and year-end assets were restated in the FY 2018 Form 10-K, filed 7 June 2019.",
+      "featured_periods": [
+        {
+          "id": "fy2017",
+          "label": "FY 2017",
+          "period_start": "2017-01-01",
+          "period_end": "2017-12-30",
+          "note": "Fiscal year ended 30 December 2017. Restated in the FY 2018 Form 10-K filed 7 June 2019."
+        },
+        {
+          "id": "fy2016",
+          "label": "FY 2016",
+          "period_start": "2016-01-04",
+          "period_end": "2016-12-31",
+          "note": "Fiscal year ended 31 December 2016. Restated in the FY 2018 Form 10-K filed 7 June 2019."
+        }
+      ],
+      "line_items": [
+        {
+          "label": "Net income",
+          "concept": "us-gaap:NetIncomeLoss"
+        },
+        {
+          "label": "Total assets",
+          "concept": "us-gaap:Assets",
+          "instant": true
+        },
+        {
+          "label": "Net sales (goods, net)",
+          "concept": "us-gaap:SalesRevenueGoodsNet"
+        },
+        {
+          "label": "Revenue from customer contracts",
+          "concept": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"
+        }
+      ],
+      "default_period_id": "fy2017",
+      "default_timeline_concept": "us-gaap:NetIncomeLoss",
+      "presets": [
+        {
+          "id": "khc-before",
+          "label": "Day before the FY 2018 10-K",
+          "as_of": "2019-06-06",
+          "period_id": "fy2017"
+        },
+        {
+          "id": "khc-on-file",
+          "label": "Day the FY 2018 10-K was filed",
+          "as_of": "2019-06-07",
+          "period_id": "fy2017"
+        },
+        {
+          "id": "khc-before-original",
+          "label": "Day before the original FY 2017 10-K",
+          "as_of": "2018-02-15",
+          "period_id": "fy2017"
+        }
+      ]
+    },
+    {
+      "cik": "0000885590",
+      "tickers": [
+        "BHC"
+      ],
+      "entity_name": "Bausch Health Companies Inc.",
+      "display_name": "Bausch Health Companies Inc.",
+      "former_names": [
+        "Valeant Pharmaceuticals International, Inc."
+      ],
+      "blurb": "FY 2014 revenues and year-end assets were revised in the FY 2015 Form 10-K, filed 29 April 2016.",
+      "fixture": "companies/0000885590.json",
+      "featured_periods": [
+        {
+          "id": "fy2014",
+          "label": "FY 2014",
+          "period_start": "2014-01-01",
+          "period_end": "2014-12-31",
+          "note": "Calendar year 2014. Revenues were revised in the FY 2015 Form 10-K filed 29 April 2016."
+        },
+        {
+          "id": "fy2012",
+          "label": "FY 2012",
+          "period_start": "2012-01-01",
+          "period_end": "2012-12-31",
+          "note": "Calendar year 2012. Revenues were revised in later annual reports."
+        }
+      ],
+      "line_items": [
+        {
+          "label": "Revenues",
+          "concept": "us-gaap:Revenues"
+        },
+        {
+          "label": "Net sales (goods, net)",
+          "concept": "us-gaap:SalesRevenueGoodsNet"
+        },
+        {
+          "label": "Net income (incl. NCI)",
+          "concept": "us-gaap:ProfitLoss"
+        },
+        {
+          "label": "Total assets",
+          "concept": "us-gaap:Assets",
+          "instant": true
+        }
+      ],
+      "default_period_id": "fy2014",
+      "default_timeline_concept": "us-gaap:Revenues",
+      "presets": [
+        {
+          "id": "bhc-before",
+          "label": "Day before the FY 2015 10-K",
+          "as_of": "2016-04-28",
+          "period_id": "fy2014"
+        },
+        {
+          "id": "bhc-on-file",
+          "label": "Day the FY 2015 10-K was filed",
+          "as_of": "2016-04-29",
+          "period_id": "fy2014"
+        }
+      ]
+    },
+    {
+      "cik": "0000320193",
+      "tickers": [
+        "AAPL"
+      ],
+      "entity_name": "Apple Inc.",
+      "display_name": "Apple Inc.",
+      "blurb": "FY 2021 revenue, net income, and year-end assets are stable across later 10-K comparables in this corpus.",
+      "fixture": "companies/0000320193.json",
+      "featured_periods": [
+        {
+          "id": "fy2021",
+          "label": "FY 2021",
+          "period_start": "2020-09-27",
+          "period_end": "2021-09-25",
+          "note": "Fiscal year ended 25 September 2021. First reported in the Form 10-K filed 29 October 2021."
+        },
+        {
+          "id": "fy2020",
+          "label": "FY 2020",
+          "period_start": "2019-09-29",
+          "period_end": "2020-09-26",
+          "note": "Fiscal year ended 26 September 2020. First reported in the Form 10-K filed 30 October 2020."
+        }
+      ],
+      "line_items": [
+        {
+          "label": "Revenue from customer contracts",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        {
+          "label": "Net income",
+          "concept": "us-gaap:NetIncomeLoss"
+        },
+        {
+          "label": "Total assets",
+          "concept": "us-gaap:Assets",
+          "instant": true
+        }
+      ],
+      "default_period_id": "fy2021",
+      "default_timeline_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "presets": [
+        {
+          "id": "aapl-clean",
+          "label": "After the FY 2021 10-K, no look-ahead",
+          "as_of": "2022-10-01",
+          "period_id": "fy2021"
+        },
+        {
+          "id": "aapl-missing",
+          "label": "Day before the FY 2021 10-K",
+          "as_of": "2021-10-28",
+          "period_id": "fy2021"
+        },
+        {
+          "id": "aapl-on-file",
+          "label": "Day the FY 2021 10-K was filed",
+          "as_of": "2021-10-29",
+          "period_id": "fy2021"
+        }
+      ]
+    }
+  ]
+}

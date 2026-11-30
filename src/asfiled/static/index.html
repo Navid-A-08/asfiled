@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AsFiled — what was knowable on the day</title>
+    <meta
+      name="description"
+      content="AsFiled is a point-in-time as-of query for as-reported SEC company facts. A restatement filed after date T cannot appear as the value knowable at T."
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="desk">
+      <div class="sheet">
+        <header class="masthead">
+          <div class="masthead-copy">
+            <p class="kicker">Contract v1.0 · local fixture corpus · official as-of query</p>
+            <h1 class="wordmark"><em>As</em>Filed</h1>
+            <p class="lede">
+              What was knowable from the filing cabinet on a given&nbsp;day?
+            </p>
+          </div>
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 140 140" role="img">
+              <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="3" />
+              <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" stroke-width="1.25" />
+              <text
+                x="70"
+                y="66"
+                text-anchor="middle"
+                fill="currentColor"
+                font-family="IBM Plex Serif, serif"
+                font-size="28"
+                font-weight="600"
+                letter-spacing="4"
+              >
+                FILED
+              </text>
+              <text
+                x="70"
+                y="88"
+                text-anchor="middle"
+                fill="currentColor"
+                font-family="IBM Plex Sans, sans-serif"
+                font-size="9"
+                letter-spacing="2.4"
+              >
+                AS OF DATE T
+              </text>
+            </svg>
+          </div>
+        </header>
+
+        <section class="problem" id="problem">
+          <h2><span class="sec-num">01</span> The problem</h2>
+          <div class="problem-grid">
+            <div class="prose">
+              <p>
+                Researchers often use the latest restated revenue, income, or
+                assets as if those figures had been known on the original filing
+                date. Amendments and restatements arrive later. Using them in
+                the past leaks future knowledge into the record.
+              </p>
+              <p>
+                AsFiled answers a narrower official question. Given an as-of
+                date <em>T</em>, a company, a fiscal period, and an accounting
+                concept, it returns the fact value from the latest filing in
+                this corpus accepted on or before <em>T</em>. It also returns
+                the latest value in the corpus, including filings after
+                <em>T</em>. If those two numbers differ, the result is marked
+                look-ahead. The as-of value is never quietly replaced by a
+                later restatement.
+              </p>
+              <p>
+                This is not a trading strategy, a forecast, or a commercial
+                fundamentals product. It is a small, deterministic protocol
+                over as-reported SEC company facts. The demo below runs
+                entirely offline from a frozen excerpt.
+              </p>
+            </div>
+            <aside class="worked">
+              <p class="worked-kicker">Worked example</p>
+              <h3>Kraft Heinz, FY 2017 net income</h3>
+              <p>
+                On 16 February 2018, Kraft Heinz filed its FY 2017 Form 10-K
+                and reported net income of
+                <strong>$10,999,000,000</strong> for the year ended 30 December
+                2017.
+              </p>
+              <p>
+                On 7 June 2019, the company filed its FY 2018 Form 10-K, which
+                restated that prior-year figure to
+                <strong>$10,941,000,000</strong>.
+              </p>
+              <p class="worked-rule">
+                As of 6 June 2019, the knowable value is still
+                $10,999,000,000. The restated amount was not in the cabinet
+                yet.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="bench" id="bench">
+          <h2><span class="sec-num">02</span> Query the cabinet</h2>
+          <p class="bench-intro">
+            Pick a company and an as-of date. Featured periods and official
+            concepts are listed for this frozen universe. The numbers come from
+            trimmed SEC company facts; nothing is invented.
+          </p>
+
+          <form id="controls" class="controls" action="#" method="get">
+            <fieldset class="companies">
+              <legend>Company</legend>
+              <div id="company-list" class="company-list"></div>
+            </fieldset>
+
+            <div class="control-row">
+              <label class="field">
+                <span>As-of date T</span>
+                <input type="date" id="as-of" name="as_of" required />
+              </label>
+              <label class="field">
+                <span>Fiscal period</span>
+                <select id="period" name="period_id"></select>
+              </label>
+            </div>
+
+            <div class="presets-wrap">
+              <p class="presets-label">Notable dates</p>
+              <div id="presets" class="presets"></div>
+            </div>
+          </form>
+
+          <div id="status" class="status" hidden></div>
+
+          <div id="results" class="results" hidden>
+            <div class="results-head">
+              <div>
+                <p class="results-kicker" id="results-kicker"></p>
+                <h3 id="results-title"></h3>
+                <p class="results-blurb" id="results-blurb"></p>
+              </div>
+              <div id="results-flag" class="flag"></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="facts">
+                <thead>
+                  <tr>
+                    <th>Line item</th>
+                    <th>Knowable at T</th>
+                    <th>Source at T</th>
+                    <th>Latest in corpus</th>
+                    <th>Latest source</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="fact-rows"></tbody>
+              </table>
+            </div>
+
+            <section class="docket" id="docket">
+              <div class="docket-head">
+                <h3>Filing timeline</h3>
+                <p id="docket-caption"></p>
+              </div>
+              <ol id="docket-list" class="docket-list"></ol>
+            </section>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          <p>
+            Data are trimmed excerpts of the
+            <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR Company Facts API</a>,
+            retrieved 30 November 2026. This is U.S. government work and is not
+            subject to copyright in the United States (17 U.S.C. § 105). AsFiled
+            is not affiliated with or endorsed by the SEC. Values are
+            as-reported XBRL facts, not a vendor-standardized fundamentals
+            database.
+          </p>
+          <p>
+            AsFiled v0.1.0 · official query contract v1.0 · MIT License ·
+            Navid Abdollahzadeh
+          </p>
+        </footer>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

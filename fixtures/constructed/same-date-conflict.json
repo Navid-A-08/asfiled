@@ -1,0 +1,54 @@
+{
+  "kind": "constructed",
+  "note": "Synthetic fixture used only to exercise the same-filed-date tie-break rule. It is not SEC data and is not part of the demo universe.",
+  "cik": "0009999999",
+  "entity_name": "AsFiled Tie-Break Example Corp",
+  "concepts": {
+    "Revenues": {
+      "taxonomy": "us-gaap",
+      "label": "Revenues",
+      "description": "Constructed concept for tests."
+    }
+  },
+  "facts": [
+    {
+      "concept": "Revenues",
+      "taxonomy": "us-gaap",
+      "unit": "USD",
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "value": "1000000",
+      "accn": "0009999999-20-000010",
+      "form": "10-K",
+      "filed": "2020-03-15",
+      "fy": 2019,
+      "fp": "FY"
+    },
+    {
+      "concept": "Revenues",
+      "taxonomy": "us-gaap",
+      "unit": "USD",
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "value": "1500000",
+      "accn": "0009999999-20-000020",
+      "form": "10-K/A",
+      "filed": "2020-03-15",
+      "fy": 2019,
+      "fp": "FY"
+    },
+    {
+      "concept": "Revenues",
+      "taxonomy": "us-gaap",
+      "unit": "USD",
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "value": "1500000",
+      "accn": "0009999999-21-000005",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "fy": 2020,
+      "fp": "FY"
+    }
+  ]
+}
