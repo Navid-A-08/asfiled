@@ -28,6 +28,11 @@ is a small deterministic protocol over as-reported SEC EDGAR company facts,
 plus a local demo. The contract in [`contract/asfiled-query-v1.md`](contract/asfiled-query-v1.md)
 is the source of truth (version 1.0).
 
+<p align="center">
+  <img src="screenshots/lookahead-khc-fy2017.png" width="560" alt="AsFiled demo: Kraft Heinz FY2017 net income as of 6 June 2019, flagged as look-ahead because the restated figure was filed the next day">
+</p>
+<p align="center"><sub>Kraft Heinz FY 2017 as of 6 June 2019: the restatement filed the next day is flagged as <b>look-ahead</b>, not passed off as knowable.</sub></p>
+
 ## Install and run the demo
 
 The demo and the default test suite run **offline** from the fixtures in
